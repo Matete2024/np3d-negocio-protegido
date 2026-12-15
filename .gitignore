@@ -33,3 +33,5 @@
 *.log
 Thumbs.db
 Desktop.ini
+
+/*/.utmp/

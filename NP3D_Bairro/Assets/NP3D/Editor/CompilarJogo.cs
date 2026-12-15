@@ -14,6 +14,7 @@ namespace NP3D.EditorTools
         [MenuItem("NP3D/Gerar versão Android")]
         public static void GerarAndroid()
         {
+            UsarFerramentas();
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.grupog8.np3d");
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
@@ -27,6 +28,20 @@ namespace NP3D.EditorTools
             var r = BuildPipeline.BuildPlayer(new[] { ConstruirBairro.CaminhoCena }, Path.Combine(pasta, "NP3D.apk"), BuildTarget.Android, BuildOptions.None);
             Debug.Log("NP3D: versão Android " + r.summary.result + ", " + r.summary.totalErrors + " erros");
             if (r.summary.result != BuildResult.Succeeded && Application.isBatchMode) EditorApplication.Exit(1);
+        }
+
+        /// Se existir a pasta AndroidUnity na pasta do utilizador, usa o SDK, o NDK e o JDK que lá estão.
+        /// Sem ela, ficam as ferramentas instaladas pelo Unity Hub.
+        static void UsarFerramentas()
+        {
+            string raiz = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "AndroidUnity");
+            if (!Directory.Exists(Path.Combine(raiz, "SDK"))) return;
+            System.Type tipo = null;
+            foreach (var a in System.AppDomain.CurrentDomain.GetAssemblies()) tipo = tipo ?? a.GetType("UnityEditor.Android.AndroidExternalToolsSettings");
+            if (tipo == null) { Debug.LogError("NP3D: falta o módulo Android do Unity"); return; }
+            tipo.GetProperty("jdkRootPath").SetValue(null, Path.Combine(raiz, "OpenJDK"));
+            tipo.GetProperty("sdkRootPath").SetValue(null, Path.Combine(raiz, "SDK"));
+            tipo.GetProperty("ndkRootPath").SetValue(null, Path.Combine(raiz, "NDK"));
         }
 
         [MenuItem("NP3D/Gerar versão Windows")]
