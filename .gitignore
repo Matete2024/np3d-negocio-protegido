@@ -1,0 +1,35 @@
+# Este repositório guarda só os projectos Unity do G8.
+# Tudo o resto da pasta (PDF, DOCX, vídeos das entregas) fica de fora,
+# porque as fichas do grupo têm dados pessoais.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/NP3D_G8/
+!/NP3D_Bairro/
+
+# Unity: pastas geradas automaticamente
+/*/[Ll]ibrary/
+/*/[Tt]emp/
+/*/[Oo]bj/
+/*/[Bb]uild/
+/*/[Bb]uilds/
+/*/[Ll]ogs/
+/*/[Uu]ser[Ss]ettings/
+/*/[Mm]emoryCaptures/
+/*/[Rr]ecordings/
+/*/Frames/
+
+# Editores de código e sistema
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.log
+Thumbs.db
+Desktop.ini
