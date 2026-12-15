@@ -140,3 +140,32 @@ Label { white-space: normal; padding: 0; margin: 0; }
 .unity-scroll-view__vertical-scroller .unity-base-slider__tracker { background-color: rgb(232, 224, 208); border-width: 0; border-radius: 5px; width: 10px; left: 0; }
 .unity-scroll-view__vertical-scroller .unity-base-slider__dragger { background-color: rgb(190, 180, 162); border-width: 0; border-radius: 5px; width: 10px; left: 0; }
 .unity-scroll-view__vertical-scroller .unity-base-slider__dragger:hover { background-color: rgb(236, 125, 69); }
+
+/* Alavanca para andar, nos telefones */
+.alavanca-zona { position: absolute; left: 0; bottom: 0; width: 220px; height: 220px; align-items: center; justify-content: center; }
+.alavanca { width: 132px; height: 132px; border-radius: 66px; background-color: rgba(46, 48, 64, 0.5); border-width: 3px; border-color: rgba(255, 250, 240, 0.7); align-items: center; justify-content: center; }
+.alavanca-punho { width: 58px; height: 58px; border-radius: 29px; background-color: rgb(255, 250, 240); }
+
+/* Telefones: a imagem de referência é mais pequena, por isso tudo aparece maior e é preciso poupar espaço */
+.movel .menu { left: 40px; width: 350px; }
+.movel .menu-titulo { font-size: 36px; margin-bottom: 4px; }
+.movel .menu-texto { font-size: 15px; margin-bottom: 8px; }
+.movel .menu-progresso { margin-bottom: 4px; font-size: 14px; }
+.movel .grande { padding: 10px 22px; }
+.movel .cartao { padding: 16px 22px; max-height: 96%; }
+.movel .rolo { max-height: 340px; flex-shrink: 1; }
+.movel .titulo { font-size: 23px; margin-bottom: 4px; }
+.movel .menor { font-size: 19px; }
+.movel .paragrafo { font-size: 15px; margin-bottom: 7px; }
+.movel .plano { width: 97%; max-width: 1130px; height: 96%; padding: 12px 18px; }
+.movel .passos { margin-bottom: 4px; }
+.movel .linha-botoes { margin-top: 5px; }
+.movel .painel { top: 8px; bottom: 8px; right: 10px; width: 350px; padding: 10px 14px; }
+.movel .largo-painel { width: 400px; }
+.movel .rolo-painel { margin: 4px 0; }
+.movel .verificacao { padding: 8px 12px; }
+.movel .opcao { padding: 10px 14px; margin: 3px; }
+.movel .conversa { bottom: 12px; padding: 12px 22px; }
+.movel .dica { left: 220px; right: 20px; font-size: 13px; }
+.movel .convite { bottom: 40px; }
+.movel .aviso { left: 22%; right: 22%; top: 70px; }

@@ -30,6 +30,12 @@ namespace NP3D
             raiz.Clear();
             raiz.styleSheets.Add(estilo);
             raiz.AddToClassList("raiz");
+            if (Progresso.Movel)
+            {
+                // Letras e botões maiores em relação ao ecrã, para se usarem com os dedos
+                raiz.AddToClassList("movel");
+                GetComponent<UIDocument>().panelSettings.referenceResolution = new Vector2Int(960, 540);
+            }
             raiz.pickingMode = PickingMode.Ignore;
             camada = Caixa(raiz, "camada"); camada.pickingMode = PickingMode.Ignore;
             janela = Caixa(raiz, "camada"); janela.pickingMode = PickingMode.Ignore;
@@ -106,10 +112,11 @@ namespace NP3D
 
         void Limpar()
         {
+            Alavanca = Vector2.zero; punho = null;
             camada.Clear(); janela.Clear(); seguidores.Clear(); teclas.Clear(); principal = null;
         }
 
-        void LimparJanela() { janela.Clear(); teclas.Clear(); principal = null; }
+        void LimparJanela() { Empurrar(Vector2.zero); janela.Clear(); teclas.Clear(); principal = null; }
 
         VisualElement Modal(string classes)
         {
@@ -125,8 +132,13 @@ namespace NP3D
         /// Verdadeiro se o rato estiver por cima de um botão ou painel.
         public bool RatoNaInterface()
         {
+            return SobreInterface(Input.mousePosition);
+        }
+
+        public bool SobreInterface(Vector2 ecra)
+        {
             if (raiz == null || raiz.panel == null) return false;
-            var p = RuntimePanelUtils.ScreenToPanel(raiz.panel, new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y));
+            var p = RuntimePanelUtils.ScreenToPanel(raiz.panel, new Vector2(ecra.x, Screen.height - ecra.y));
             var e = raiz.panel.Pick(p);
             return e != null && e != raiz;
         }
@@ -288,8 +300,37 @@ namespace NP3D
             Botao(d, "lista", "Negócios", "", lista);
             if (feitos > 0) Botao(d, "terminar", "Terminar sessão", feitos == total ? "principal" : "", terminar);
             Botao(d, "pausa", "Pausa", "", pausa);
-            Texto(camada, "WASD ou setas: andar   ·   Shift: correr   ·   Arrastar o rato: rodar a vista   ·   Roda: aproximar", "dica");
+            if (Progresso.Movel) { CriarAlavanca(); Texto(camada, "Alavanca: andar   ·   Um dedo: rodar a vista   ·   Dois dedos: aproximar", "dica"); }
+            else Texto(camada, "WASD ou setas: andar   ·   Shift: correr   ·   Arrastar o rato: rodar a vista   ·   Roda: aproximar", "dica");
             convite = null;
+        }
+
+        /// Direcção pedida na alavanca do ecrã, de -1 a 1 em cada eixo.
+        public Vector2 Alavanca { get; private set; }
+        VisualElement punho;
+
+        void CriarAlavanca()
+        {
+            var zona = Caixa(camada, "alavanca-zona");
+            zona.name = "alavanca";
+            var aro = Caixa(zona, "alavanca"); aro.pickingMode = PickingMode.Ignore;
+            punho = Caixa(aro, "alavanca-punho"); punho.pickingMode = PickingMode.Ignore;
+            Action<Vector2> mover = p =>
+            {
+                Vector2 d = (p - aro.worldBound.center) / (aro.worldBound.width * 0.5f);
+                Empurrar(new Vector2(d.x, -d.y));
+            };
+            zona.RegisterCallback<PointerDownEvent>(e => { zona.CapturePointer(e.pointerId); mover(e.position); });
+            zona.RegisterCallback<PointerMoveEvent>(e => { if (zona.HasPointerCapture(e.pointerId)) mover(e.position); });
+            zona.RegisterCallback<PointerUpEvent>(e => zona.ReleasePointer(e.pointerId));
+            zona.RegisterCallback<PointerCaptureOutEvent>(e => Empurrar(Vector2.zero));
+        }
+
+        public void Empurrar(Vector2 v)
+        {
+            v = Vector2.ClampMagnitude(v, 1f);
+            Alavanca = v.magnitude < 0.15f ? Vector2.zero : v;
+            if (punho != null) punho.style.translate = new Translate(v.x * 42f, -v.y * 42f);
         }
 
         public void ConviteEntrar(string nome, Action entrar)
@@ -297,7 +338,7 @@ namespace NP3D
             if (nome == null) { if (convite != null) { convite.RemoveFromHierarchy(); convite = null; principal = null; } return; }
             if (convite != null) return;
             convite = Caixa(camada, "convite"); convite.pickingMode = PickingMode.Ignore;
-            Botao(convite, "entrar", "E   Entrar: " + nome, "principal grande", entrar);
+            Botao(convite, "entrar", (Progresso.Movel ? "Entrar: " : "E   Entrar: ") + nome, "principal grande", entrar);
         }
 
         public void ListaNegocios(Negocio[] negocios, Func<Negocio, int> estrelas, Action<int> visitar, Action fechar)
@@ -364,19 +405,19 @@ namespace NP3D
             }
             var p = Caixa(camada, "painel");
             Passos(p, 0);
-            Texto(p, n.nome, "titulo");
-            Texto(p, "O negócio depende de: " + n.depende, "nota");
-            Texto(p, "Lista de verificação", "etiqueta");
+            var s = new ScrollView(ScrollViewMode.Vertical); s.AddToClassList("rolo-painel"); p.Add(s);
+            Texto(s, n.nome, "titulo");
+            Texto(s, "O negócio depende de: " + n.depende, "nota");
+            Texto(s, "Lista de verificação", "etiqueta");
             for (int i = 0; i < n.pontos.Length; i++)
             {
                 int k = i;
                 bool feito = respostas[i] >= 0;
                 string estado = !feito ? "por ver" : n.pontos[i].risco ? "risco" : "está bem";
-                var b = Botao(p, "lista" + i, "", "verificacao", () => investigar(k));
+                var b = Botao(s, "lista" + i, "", "verificacao", () => investigar(k));
                 Texto(b, n.pontos[i].titulo, "cresce verificacao-nome");
                 Texto(b, estado, "selo" + (!feito ? "" : n.pontos[i].risco ? " selo-risco" : " selo-bem"));
             }
-            Caixa(p, "cresce");
             var c = Botao(p, "concluir", feitos < n.pontos.Length ? "Faltam " + (n.pontos.Length - feitos) + " por ver" : "Fazer o plano", "principal", concluir);
             c.SetEnabled(feitos == n.pontos.Length);
             if (feitos == n.pontos.Length) principal = c;
@@ -469,16 +510,16 @@ namespace NP3D
             Limpar();
             var p = Caixa(camada, "painel largo-painel");
             PainelDia(p, o.hora, dados, actividade, confianca);
-            Texto(p, "Imprevisto " + numero + " de " + total, "etiqueta");
-            Texto(p, o.imprevisto.titulo, "titulo");
-            Texto(p, o.contexto + " " + o.imprevisto.descricao, "paragrafo");
-            Texto(p, "O que faz?", "etiqueta");
+            var s = new ScrollView(ScrollViewMode.Vertical); s.AddToClassList("rolo-painel"); p.Add(s);
+            Texto(s, "Imprevisto " + numero + " de " + total, "etiqueta");
+            Texto(s, o.imprevisto.titulo, "titulo");
+            Texto(s, o.contexto + " " + o.imprevisto.descricao, "paragrafo");
+            Texto(s, "O que faz?", "etiqueta");
             for (int i = 0; i < o.imprevisto.opcoes.Length; i++)
             {
                 int k = i;
-                teclas.Add(Botao(p, "opcao" + i, (i + 1) + ".  " + o.imprevisto.opcoes[i].texto, "opcao", () => decidir(k)));
+                teclas.Add(Botao(s, "opcao" + i, (i + 1) + ".  " + o.imprevisto.opcoes[i].texto, "opcao", () => decidir(k)));
             }
-            Caixa(p, "cresce");
             BotaoPausaPainel(p, pausa);
         }
 

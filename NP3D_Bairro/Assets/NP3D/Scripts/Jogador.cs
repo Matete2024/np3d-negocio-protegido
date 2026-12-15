@@ -12,6 +12,8 @@ namespace NP3D
         /// Permite conduzir a personagem por código (usado no teste automático).
         [System.NonSerialized] public Vector2 comando;
         [System.NonSerialized] public bool teclado = true;
+        /// Alavanca no ecrã, usada nos telefones.
+        [System.NonSerialized] public Vector2 alavanca;
 
         CharacterController corpo;
         float queda;
@@ -22,6 +24,8 @@ namespace NP3D
         {
             Vector2 e = Vector2.zero;
             if (activo) e = teclado ? new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")) : comando;
+            bool correr = teclado && Input.GetKey(KeyCode.LeftShift);
+            if (activo && alavanca != Vector2.zero) { e = alavanca; correr = alavanca.magnitude > 0.95f; }
             Vector3 d = Vector3.zero;
             if (e.sqrMagnitude > 0.01f && Camera.main != null)
             {
@@ -30,7 +34,7 @@ namespace NP3D
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(d), 600f * Time.deltaTime);
             }
             queda = corpo.isGrounded ? -1f : queda - 18f * Time.deltaTime;
-            float v = activo && teclado && Input.GetKey(KeyCode.LeftShift) ? velocidade * 1.7f : velocidade;
+            float v = activo && correr ? velocidade * 1.7f : velocidade;
             corpo.Move((d * v + Vector3.up * queda) * Time.deltaTime);
 
             Vector3 p = transform.position;

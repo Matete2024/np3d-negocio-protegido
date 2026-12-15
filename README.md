@@ -45,6 +45,8 @@ O jogo funciona sem internet. O progresso fica só no computador, com um registo
 
 Para criar o programa: menu **NP3D > Gerar versão Windows**. Fica em `NP3D_Bairro/Builds/Windows/NP3D.exe` (esta pasta não vai para o Git; para partilhar, copiar a pasta inteira).
 
+Para o telefone: menu **NP3D > Gerar versão Android** (precisa do módulo Android, que se instala no Unity Hub). Fica em `NP3D_Bairro/Builds/Android/NP3D.apk`. Para ver o formato de telefone no computador, abrir `NP3D.exe -movel`.
+
 ## Mudar os textos e os números
 
 Tudo está em `Assets/NP3D/Dados` e muda-se no Inspector, sem programar:

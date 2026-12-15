@@ -67,6 +67,8 @@ namespace NP3D.EditorTools
         {
             PlayerSettings.companyName = "Grupo G8";
             PlayerSettings.productName = "NP3D Negócio Protegido";
+            var icone = AssetDatabase.LoadAssetAtPath<Texture2D>(Raiz + "/Interface/Icone.png");
+            if (icone != null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icone }, IconKind.Any);
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.resizableWindow = true;

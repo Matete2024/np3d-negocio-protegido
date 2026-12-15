@@ -16,6 +16,11 @@ namespace NP3D
         /// Espaço ocupado pela interface à direita (0 a 1), ou à esquerda se for negativo.
         [System.NonSerialized] public float margemDireita;
 
+        /// Diz se um ponto do ecrã está por cima da interface.
+        public System.Func<Vector2, bool> sobreInterface;
+        readonly System.Collections.Generic.List<int> dedos = new System.Collections.Generic.List<int>();
+        float afastamento;
+
         Vector3 alvoActual;
         float dist, rot, incl, zoom = 1f;
 
@@ -49,7 +54,8 @@ namespace NP3D
             if (modo == Modo.Seguir && seguir != null)
             {
                 alvo = seguir.position + Vector3.up;
-                if (podeArrastar)
+                if (Application.isMobilePlatform) Toques();
+                else if (podeArrastar)
                 {
                     if (Input.GetMouseButton(0) || Input.GetMouseButton(1))
                     {
@@ -67,6 +73,32 @@ namespace NP3D
             rot = Mathf.LerpAngle(rot, rotacao, k);
             incl = Mathf.Lerp(incl, inclinacao, k);
             Aplicar();
+        }
+
+        /// Um dedo roda a vista e dois aproximam. Os dedos que começam na interface (ex.: na alavanca) não contam.
+        void Toques()
+        {
+            Vector2 a = Vector2.zero, b = Vector2.zero, mexeu = Vector2.zero;
+            int n = 0;
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                var t = Input.GetTouch(i);
+                if (t.phase == TouchPhase.Began && podeArrastar && (sobreInterface == null || !sobreInterface(t.position))) dedos.Add(t.fingerId);
+                if (!dedos.Contains(t.fingerId)) continue;
+                if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) { dedos.Remove(t.fingerId); continue; }
+                if (n == 0) { a = t.position; mexeu = t.deltaPosition; } else if (n == 1) b = t.position;
+                n++;
+            }
+            if (Input.touchCount == 0) dedos.Clear();
+            if (!podeArrastar) n = 0;
+            if (n == 1)
+            {
+                rotacao += mexeu.x / Screen.height * 160f;
+                inclinacao = Mathf.Clamp(inclinacao - mexeu.y / Screen.height * 90f, 25f, 70f);
+            }
+            float d = n == 2 ? Vector2.Distance(a, b) : 0f;
+            if (d > 1f && afastamento > 1f) zoom = Mathf.Clamp(zoom * afastamento / d, 0.55f, 2f);
+            afastamento = d;
         }
 
         void Aplicar()

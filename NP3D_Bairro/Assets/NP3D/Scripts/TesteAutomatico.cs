@@ -154,10 +154,11 @@ namespace NP3D
                 // Vai primeiro para o meio da rua e depois até à porta, como faria uma pessoa
                 if (Mathf.Abs(d.x) > 1.5f) d = new Vector3(d.x, 0f, (2.5f - jogo.jogador.transform.position.z) * 2f);
                 d = Quaternion.Euler(0f, -Camera.main.transform.eulerAngles.y, 0f) * d.normalized;
-                jogo.jogador.comando = new Vector2(d.x, d.z);
+                if (Progresso.Movel) ui.Empurrar(new Vector2(d.x, d.z) * 0.9f); else jogo.jogador.comando = new Vector2(d.x, d.z);
                 yield return null;
             }
             jogo.jogador.comando = Vector2.zero;
+            ui.Empurrar(Vector2.zero);
             if (!ui.Existe("entrar")) Falhou("não chegou a pé à porta da Farmácia");
         }
 

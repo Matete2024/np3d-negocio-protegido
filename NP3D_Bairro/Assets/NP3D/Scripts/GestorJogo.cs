@@ -43,15 +43,26 @@ namespace NP3D
         {
             QualitySettings.vSyncCount = 0;          // em placas integradas, o vSync baixa para 30 imagens por segundo
             Application.targetFrameRate = 60;
+            ecraNativo = new Vector2Int(Screen.width, Screen.height);
+            if (Progresso.Movel) Screen.sleepTimeout = SleepTimeout.NeverSleep;
             AplicarImagem();
+            camara.sobreInterface = ui.SobreInterface;
             ui.aoClicar = sons.Clique;
             CarroAutomatico.DefinirJogador(jogador.transform);
             foreach (var s in salas) s.gameObject.SetActive(false);
             MostrarMenu();
         }
 
+        Vector2Int ecraNativo;
+
         void AplicarImagem()
         {
+            if (Application.isMobilePlatform)
+            {
+                // Os telefones têm ecrãs com muitos pontos: desenhar menos poupa bateria e dá fluidez
+                int lado = Mathf.Min(ecraNativo.x, ecraNativo.y), altura = Mathf.Min(lado, Progresso.ImagemRapida ? 720 : 1080);
+                Screen.SetResolution(Mathf.RoundToInt(Mathf.Max(ecraNativo.x, ecraNativo.y) * altura / (float)lado), altura, true);
+            }
             QualitySettings.antiAliasing = Progresso.ImagemRapida ? 0 : 2;
             camara.GetComponent<AcabamentoImagem>().DefinirRapido(Progresso.ImagemRapida);
             camara.AcertarSombras();
@@ -115,11 +126,13 @@ namespace NP3D
         {
             ui.Informacao("Como jogar", new[]
             {
-                "1. Ande pela Rua do Comércio (WASD ou setas) e aproxime-se de um negócio com o marcador vermelho. Carregue em E para entrar. Também pode escolher em \"Negócios\".",
+                (Progresso.Movel ? "1. Ande pela Rua do Comércio com a alavanca e aproxime-se de um negócio com o marcador vermelho. Toque em \"Entrar\"."
+                                 : "1. Ande pela Rua do Comércio (WASD ou setas) e aproxime-se de um negócio com o marcador vermelho. Carregue em E para entrar.") + " Também pode escolher em \"Negócios\".",
                 "2. Diagnóstico: converse com a pessoa e investigue os seis pontos marcados com \"?\". Decida se cada um é um risco ou se está bem.",
                 "3. Plano: escolha as medidas que cabem no orçamento. O dinheiro não chega para tudo, por isso pense no que protege aquilo de que o negócio depende.",
                 "4. Dia de imprevistos: decida o que fazer em quatro situações. No fim vê o que o plano evitou.",
                 "Pode repetir cada negócio com outro plano. Não há castigos: errar aqui serve para acertar no negócio a sério.",
+                Progresso.Movel ? "Toques: empurre a alavanca até ao fim para correr. Arraste um dedo no ecrã para rodar a vista e afaste dois dedos para aproximar. Se o jogo estiver lento, mude a imagem para \"rápida\" na pausa." :
                 "Teclas: Shift corre, Q e R (ou arrastar o rato) rodam a vista, a roda aproxima, Esc abre a pausa, e os números escolhem as respostas. Se o jogo estiver lento, mude a imagem para \"rápida\" na pausa."
             }, "Percebi", MostrarMenu);
         }
@@ -195,7 +208,8 @@ namespace NP3D
 
         void Update()
         {
-            camara.podeArrastar = ui.teclado && !janelaAberta && !emPausa && !ui.RatoNaInterface();
+            camara.podeArrastar = ui.teclado && !janelaAberta && !emPausa && (Application.isMobilePlatform || !ui.RatoNaInterface());
+            jogador.alavanca = ui.Alavanca;
             if (Ocupado) return;
             bool tecla = ui.teclado;
             if (tecla && emPausa && Input.GetKeyDown(KeyCode.Escape)) { ui.Clicar("continuar"); return; }

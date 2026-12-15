@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -9,6 +10,25 @@ namespace NP3D.EditorTools
     /// Menu NP3D > Gerar versão Windows: cria o executável em Builds/Windows.
     public static class CompilarJogo
     {
+        /// Menu NP3D > Gerar versão Android: cria o APK em Builds/Android. Precisa do módulo Android do Unity.
+        [MenuItem("NP3D/Gerar versão Android")]
+        public static void GerarAndroid()
+        {
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.grupog8.np3d");
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+            PlayerSettings.Android.renderOutsideSafeArea = false;      // não fica nada por baixo da câmara do telefone
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToPortrait = PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            EditorUserBuildSettings.buildAppBundle = false;
+            string pasta = Path.Combine(Directory.GetCurrentDirectory(), "Builds", "Android");
+            Directory.CreateDirectory(pasta);
+            var r = BuildPipeline.BuildPlayer(new[] { ConstruirBairro.CaminhoCena }, Path.Combine(pasta, "NP3D.apk"), BuildTarget.Android, BuildOptions.None);
+            Debug.Log("NP3D: versão Android " + r.summary.result + ", " + r.summary.totalErrors + " erros");
+            if (r.summary.result != BuildResult.Succeeded && Application.isBatchMode) EditorApplication.Exit(1);
+        }
+
         [MenuItem("NP3D/Gerar versão Windows")]
         public static void Gerar()
         {

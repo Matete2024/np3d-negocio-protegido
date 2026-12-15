@@ -12,8 +12,11 @@ namespace NP3D
         public static string perfil = "np3d.";
         static string sessao;
 
+        /// Verdadeiro num telefone, ou no Windows com a opção -movel (para testar sem telefone).
+        public static readonly bool Movel = Application.isMobilePlatform || Array.IndexOf(Environment.GetCommandLineArgs(), "-movel") >= 0;
+
         public static bool Som { get { return PlayerPrefs.GetInt("np3d.som", 1) == 1; } set { PlayerPrefs.SetInt("np3d.som", value ? 1 : 0); } }
-        public static bool ImagemRapida { get { return PlayerPrefs.GetInt("np3d.rapida", 0) == 1; } set { PlayerPrefs.SetInt("np3d.rapida", value ? 1 : 0); } }
+        public static bool ImagemRapida { get { return PlayerPrefs.GetInt("np3d.rapida", Movel ? 1 : 0) == 1; } set { PlayerPrefs.SetInt("np3d.rapida", value ? 1 : 0); } }
         public static int Antes { get { return Ler("antes", -1); } set { Escrever("antes", value); } }
         public static int Depois { get { return Ler("depois", -1); } set { Escrever("depois", value); } }
         public static bool ViuConvite { get { return Ler("convite", 0) == 1; } set { Escrever("convite", value ? 1 : 0); } }
