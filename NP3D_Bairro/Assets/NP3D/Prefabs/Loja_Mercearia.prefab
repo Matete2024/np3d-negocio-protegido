@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6158826673355832582}
   - component: {fileID: 7797231364079132092}
   - component: {fileID: 2769958091071991024}
+  - component: {fileID: 4342704966982080376}
   m_Layer: 0
   m_Name: Loja_Mercearia
   m_TagString: Untagged
@@ -107,8 +108,21 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 11.5, y: 7.16, z: 10.15}
-  m_Center: {x: 0, y: 3.58, z: -0.4250002}
+  m_Size: {x: 10, y: 7.16, z: 8}
+  m_Center: {x: 0, y: 3.58, z: 0}
+--- !u!114 &4342704966982080376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5077941102519007108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb4bbfcf7779084bb36f1489620ee5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialEsbatido: {fileID: 2100000, guid: e50cafe747f397d4b92392191753ea48, type: 2}
 --- !u!1 &8919245417802195402
 GameObject:
   m_ObjectHideFlags: 0

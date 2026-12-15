@@ -14,8 +14,16 @@ namespace NP3D
         [Range(0.5f, 1.5f)] public float saturacao = 1f;
         [Range(0f, 1.5f)] public float vinheta = 0.45f;
         Material mat;
+        bool rapido;
 
-        void OnEnable() { GetComponent<Camera>().depthTextureMode = DepthTextureMode.Depth | DepthTextureMode.DepthNormals; }
+        /// Modo rápido, para computadores mais fracos: sem sombras nos cantos.
+        public void DefinirRapido(bool sim)
+        {
+            rapido = sim;
+            GetComponent<Camera>().depthTextureMode = sim ? DepthTextureMode.None : DepthTextureMode.Depth | DepthTextureMode.DepthNormals;
+        }
+
+        void OnEnable() { DefinirRapido(rapido); }
         void OnDisable() { if (mat != null) DestroyImmediate(mat); }
 
         void OnRenderImage(RenderTexture origem, RenderTexture destino)
@@ -26,10 +34,12 @@ namespace NP3D
             float t = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
             mat.SetVector("_Campo", new Vector4(t * cam.aspect, t, 0f, 0f));
             mat.SetFloat("_Raio", raio);
-            mat.SetFloat("_Forca", forca);
+            mat.SetFloat("_Forca", rapido ? 0f : forca);
             mat.SetFloat("_Exposicao", exposicao);
             mat.SetFloat("_Saturacao", saturacao);
             mat.SetFloat("_Vinheta", vinheta);
+
+            if (rapido) { mat.SetTexture("_OclusaoTex", Texture2D.whiteTexture); Graphics.Blit(origem, destino, mat, 2); return; }
 
             // A oclusão é calculada a metade do tamanho para ser leve em placas gráficas integradas
             int l = origem.width / 2, a = origem.height / 2;

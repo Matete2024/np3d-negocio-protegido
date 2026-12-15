@@ -20,7 +20,7 @@ namespace NP3D.EditorTools
     /// Modelos 3D do bairro, todos feitos por código com formas simples.
     /// Convenção: a origem está no centro da base e a frente do edifício está virada para -Z.
     /// Nos carros, a frente está virada para +Z.
-    public static class Modelos
+    public static partial class Modelos
     {
         // ---------- Paleta ----------
 
@@ -514,6 +514,22 @@ namespace NP3D.EditorTools
             b.Cilindro(0, -1.5f, 0, 0.02f, 0.42f, 0.8f, 8, v);
             b.Caixa(0, -0.1f, -0.82f, 0.2f, 0.58f, 0.14f, Aceso(Color.white));
             b.Caixa(0, -0.42f, -0.82f, 0.2f, 0.2f, 0.14f, Aceso(Color.white));
+            return b;
+        }
+
+        /// Marcador verde com um visto: negócio já protegido.
+        public static ConstrutorMalha MarcadorFeito()
+        {
+            var b = new ConstrutorMalha();
+            Color v = Aceso(Hex("3FA66B"), 0.8f);
+            b.Esfera(Vector3.zero, Vector3.one * 0.85f, 1, v);
+            b.Cilindro(0, -1.5f, 0, 0.02f, 0.42f, 0.8f, 8, v);
+            b.Entrar(new Vector3(-0.1f, -0.3f, -0.84f), Quaternion.Euler(0, 0, -40f));
+            b.Caixa(0, 0, 0, 0.17f, 0.75f, 0.14f, Aceso(Color.white));
+            b.Sair();
+            b.Entrar(new Vector3(-0.1f, -0.3f, -0.84f), Quaternion.Euler(0, 0, 50f));
+            b.Caixa(0, 0, 0, 0.17f, 0.36f, 0.14f, Aceso(Color.white));
+            b.Sair();
             return b;
         }
     }

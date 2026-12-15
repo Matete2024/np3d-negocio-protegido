@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: visitante
+  m_EditorClassIdentifier: 
+  titulo: Um curioso na rede
+  descricao: "Um cliente ligado ao Wi-Fi encontrou a pasta partilhada do neg\xF3cio
+    e abriu ficheiros."
+  danoDados: 40
+  danoActividade: 10
+  danoConfianca: 30
+  proteccoes:
+  - medida: {fileID: 11400000, guid: 1ab4b18ca3ab82248991b943b5bb5fb8, type: 2}
+    reducao: 0.7
+    efeito: "Na rede dos clientes n\xE3o se v\xEA nenhum computador do neg\xF3cio."
+  - medida: {fileID: 11400000, guid: da99324fd65091c43b3827f34ad48715, type: 2}
+    reducao: 0.25
+    efeito: A pasta pedia uma conta, e a maior parte ficou fechada.
+  - medida: {fileID: 11400000, guid: df305a8aa77ad9343959241b4c862eab, type: 2}
+    reducao: 0.2
+    efeito: Apareceu um aviso de acesso estranho.
+  opcoes:
+  - texto: Desligar o Wi-Fi para sempre
+    qualidade: 1
+    comentario: "Resolve hoje, mas os clientes perdem um servi\xE7o \xFAtil."
+  - texto: "N\xE3o fazer nada, era s\xF3 um curioso"
+    qualidade: 0
+    comentario: "Hoje foi um curioso. Amanh\xE3 pode ser algu\xE9m com m\xE1s inten\xE7\xF5es."
+  - texto: Fechar a partilha, mudar a chave do Wi-Fi e ver o que foi aberto
+    qualidade: 2
+    comentario: Primeiro fecha-se a porta e depois percebe-se o que saiu.
+  aprender: "Quem se liga \xE0 mesma rede fica dentro de casa. Os clientes devem
+    ter uma rede s\xF3 para eles."

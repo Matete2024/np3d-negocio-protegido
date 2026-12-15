@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cee699d8b1a9ad545b8689b9c0e630b9, type: 3}
+  m_Name: Questionario
+  m_EditorClassIdentifier: 
+  perguntas:
+  - texto: "Onde deve ficar a c\xF3pia de seguran\xE7a da informa\xE7\xE3o importante?"
+    opcoes:
+    - No mesmo computador, noutra pasta
+    - Noutro local, separada do computador
+    - "N\xE3o \xE9 preciso, se o computador for novo"
+    certa: 1
+    explicacao: "Se a c\xF3pia estiver no mesmo local, um roubo ou um inc\xEAndio
+      leva as duas."
+  - texto: "Chega uma mensagem do banco a pedir, com urg\xEAncia, o c\xF3digo recebido
+      por SMS. O que faz?"
+    opcoes:
+    - "Envia o c\xF3digo para n\xE3o perder a conta"
+    - Responde a pedir mais tempo
+    - "N\xE3o envia e liga para o n\xFAmero oficial"
+    certa: 2
+    explicacao: "Um c\xF3digo de confirma\xE7\xE3o nunca se partilha. Confirma-se
+      sempre pelo n\xFAmero oficial."
+  - texto: "Porque deve cada colaborador ter a sua pr\xF3pria conta?"
+    opcoes:
+    - "Para se saber quem fez o qu\xEA e limitar acessos"
+    - "Para o computador ficar mais r\xE1pido"
+    - "Porque \xE9 obrigat\xF3rio comprar v\xE1rias licen\xE7as"
+    certa: 0
+    explicacao: "Com contas individuais percebe-se o que aconteceu e cada um s\xF3
+      acede ao que precisa."
+  - texto: "Um cliente mostra o comprovativo de uma transfer\xEAncia. Quando entrega
+      o produto?"
+    opcoes:
+    - Assim que vir o comprovativo
+    - "Quando o dinheiro aparecer na conta do neg\xF3cio"
+    - Depois de fotografar o comprovativo
+    certa: 1
+    explicacao: "Um comprovativo \xE9 uma imagem e pode ser falso."
+  - texto: "O dinheiro s\xF3 chega para algumas medidas. Por onde se come\xE7a?"
+    opcoes:
+    - Pela medida mais cara
+    - Por um computador novo
+    - "Pelo que protege a informa\xE7\xE3o de que o neg\xF3cio depende"
+    certa: 2
+    explicacao: "Protege-se primeiro aquilo de que o neg\xF3cio depende e o que \xE9
+      mais prov\xE1vel correr mal."
+  - texto: "Os ficheiros deixaram de abrir e um aviso pede dinheiro. Qual \xE9 o
+      primeiro passo?"
+    opcoes:
+    - "Desligar o computador da rede e chamar um t\xE9cnico"
+    - Pagar depressa
+    - "Ligar o disco das c\xF3pias a esse computador"
+    certa: 0
+    explicacao: "Isolar o computador impede que o problema se espalhe. Pagar n\xE3o
+      garante nada."

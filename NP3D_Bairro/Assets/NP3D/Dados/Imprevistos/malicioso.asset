@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: malicioso
+  m_EditorClassIdentifier: 
+  titulo: "Os ficheiros n\xE3o abrem"
+  descricao: "Algu\xE9m ligou uma pen desconhecida. Agora os ficheiros t\xEAm nomes
+    estranhos e um aviso pede dinheiro para os devolver."
+  danoDados: 55
+  danoActividade: 40
+  danoConfianca: 15
+  proteccoes:
+  - medida: {fileID: 11400000, guid: c974d63ba11a66d4386ee8cb2f5c41c2, type: 2}
+    reducao: 0.55
+    efeito: Os ficheiros bons estavam no disco externo, desligado do computador.
+  - medida: {fileID: 11400000, guid: 852a4666064c80c4b9159454399fc223, type: 2}
+    reducao: 0.5
+    efeito: "O antiv\xEDrus travou o programa antes de chegar a todos os ficheiros."
+  - medida: {fileID: 11400000, guid: df305a8aa77ad9343959241b4c862eab, type: 2}
+    reducao: 0.15
+    efeito: O aviso chegou cedo e poupou tempo.
+  opcoes:
+  - texto: Pagar o que pedem
+    qualidade: 0
+    comentario: "Pagar n\xE3o garante nada e mostra que vale a pena voltar a atacar."
+  - texto: "Apagar tudo e come\xE7ar do zero"
+    qualidade: 1
+    comentario: "Limpa o computador, mas destr\xF3i ficheiros que talvez se salvassem."
+  - texto: "Desligar da rede, n\xE3o mexer mais e chamar um t\xE9cnico"
+    qualidade: 2
+    comentario: Isolar o computador impede que o problema passe para os outros.
+  aprender: "Pen de origem desconhecida n\xE3o se liga. E uma c\xF3pia fora do computador
+    vale mais do que qualquer resgate."

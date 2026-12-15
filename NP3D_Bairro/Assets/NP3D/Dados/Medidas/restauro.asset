@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c829a6fe7912b44f89388b5c3ef05f8, type: 3}
+  m_Name: restauro
+  m_EditorClassIdentifier: 
+  titulo: "Testar a recupera\xE7\xE3o das c\xF3pias"
+  descricao: "Uma vez por m\xEAs recupera-se um ficheiro, para ter a certeza de que
+    a c\xF3pia serve."
+  custo: 5000
+  funcao: 5
+  requer: {fileID: 11400000, guid: c974d63ba11a66d4386ee8cb2f5c41c2, type: 2}

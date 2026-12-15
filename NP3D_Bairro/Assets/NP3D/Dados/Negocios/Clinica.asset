@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bcf20e3849debf4bb901b8ca4daa733, type: 3}
+  m_Name: Clinica
+  m_EditorClassIdentifier: 
+  nome: "Cl\xEDnica Bem-Estar"
+  pessoa: Doutora Helena
+  papel: "Directora da cl\xEDnica"
+  conversa:
+  - "Bom dia, sou a Helena. Os doentes contam-nos coisas que n\xE3o contam a mais
+    ningu\xE9m."
+  - "A recep\xE7\xE3o est\xE1 sempre cheia e as fichas andam de m\xE3o em m\xE3o.
+    Isso tira-me o sono."
+  - "Precisamos de proteger as pessoas, e n\xE3o s\xF3 os computadores."
+  depende: "As fichas dos doentes, a agenda das consultas e o port\xE1til do consult\xF3rio."
+  orcamento: 110000
+  pontos:
+  - objecto: 3
+    titulo: Fichas dos doentes
+    observacao: "O arquivo est\xE1 aberto e h\xE1 fichas em cima do balc\xE3o, \xE0
+      vista de quem espera."
+    risco: 1
+    explicacao: "S\xE3o dados de sa\xFAde. A Lei n.\xBA 22/11 exige cuidado especial
+      com eles."
+    medida: {fileID: 11400000, guid: 04b99caf90e073e46a88624ae96b8aea, type: 2}
+  - objecto: 0
+    titulo: "Port\xE1til do consult\xF3rio"
+    observacao: "O port\xE1til n\xE3o pede nada para abrir e vai para casa todos
+      os dias."
+    risco: 1
+    explicacao: "Se for roubado, qualquer pessoa l\xEA as fichas. Deve estar bloqueado
+      e cifrado."
+    medida: {fileID: 11400000, guid: 7ee57d45728daea43b0b10e537b58fd1, type: 2}
+  - objecto: 2
+    titulo: "Plano de emerg\xEAncia"
+    observacao: "H\xE1 um plano para inc\xEAndio, mas nada sobre o que fazer se o
+      sistema parar."
+    risco: 1
+    explicacao: "Uma folha com contactos e passos simples mant\xE9m as consultas
+      a andar."
+    medida: {fileID: 11400000, guid: 32271b3496152af49808318eb79f136e, type: 2}
+  - objecto: 5
+    titulo: "Tomadas do consult\xF3rio"
+    observacao: "A agenda electr\xF3nica apaga-se quando a energia falta."
+    risco: 1
+    explicacao: "Sem agenda, as consultas param. Uma bateria de reserva d\xE1 tempo
+      para reagir."
+    medida: {fileID: 11400000, guid: 854c5e6e3464ea04783e6c5df8feff5d, type: 2}
+  - objecto: 6
+    titulo: "Disco de c\xF3pias"
+    observacao: "H\xE1 uma c\xF3pia semanal, guardada num cofre fora da cl\xEDnica,
+      e foi testada este m\xEAs."
+    risco: 0
+    explicacao: "Excelente. Uma c\xF3pia testada e noutro local \xE9 a melhor garantia."
+    medida: {fileID: 0}
+  - objecto: 4
+    titulo: "Rede da cl\xEDnica"
+    observacao: "Os visitantes t\xEAm uma rede pr\xF3pria, separada da rede do consult\xF3rio."
+    risco: 0
+    explicacao: "Muito bem. Assim ningu\xE9m chega \xE0s fichas pela sala de espera."
+    medida: {fileID: 0}
+  dia:
+  - hora: 08:15
+    imprevisto: {fileID: 11400000, guid: b24ff0462951eed468ca413bdd0315db, type: 2}
+    contexto: "A sala de espera est\xE1 cheia."
+  - hora: 10:30
+    imprevisto: {fileID: 11400000, guid: 3ce16550216328b459b171a2647d8558, type: 2}
+    contexto: "A mensagem chegou \xE0 recep\xE7\xE3o."
+  - hora: 13:45
+    imprevisto: {fileID: 11400000, guid: 8b55e1ea10b0c7648a1b26916b760e81, type: 2}
+    contexto: "Foi \xE0 hora do almo\xE7o."
+  - hora: 16:30
+    imprevisto: {fileID: 11400000, guid: 1d9504afa29d12745867b1074aab541f, type: 2}
+    contexto: Faltam quatro consultas.

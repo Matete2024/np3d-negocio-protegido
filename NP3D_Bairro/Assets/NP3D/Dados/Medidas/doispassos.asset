@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c829a6fe7912b44f89388b5c3ef05f8, type: 3}
+  m_Name: doispassos
+  m_EditorClassIdentifier: 
+  titulo: "Verifica\xE7\xE3o em dois passos"
+  descricao: "Para entrar numa conta \xE9 preciso tamb\xE9m um c\xF3digo ou uma confirma\xE7\xE3o
+    no telem\xF3vel."
+  custo: 5000
+  funcao: 2
+  requer: {fileID: 0}

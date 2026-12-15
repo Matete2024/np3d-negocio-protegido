@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: comprovativo
+  m_EditorClassIdentifier: 
+  titulo: Um comprovativo que parece certo
+  descricao: "Um cliente com pressa mostra no telem\xF3vel o comprovativo de uma
+    transfer\xEAncia de 85 000 Kz."
+  danoDados: 0
+  danoActividade: 50
+  danoConfianca: 15
+  proteccoes:
+  - medida: {fileID: 11400000, guid: b4f9f693883c46849b2bb0961e2161ae, type: 2}
+    reducao: 0.75
+    efeito: "A regra da casa \xE9 clara: s\xF3 conta o que aparece na conta do neg\xF3cio."
+  - medida: {fileID: 11400000, guid: 4a80ad066de17b342a2ada3d30bd0238, type: 2}
+    reducao: 0.3
+    efeito: A equipa sabe que uma imagem pode ser alterada.
+  opcoes:
+  - texto: "Ver na conta do neg\xF3cio se o dinheiro entrou"
+    qualidade: 2
+    comentario: "Leva um minuto e evita o preju\xEDzo. Um cliente s\xE9rio compreende."
+  - texto: "Entregar j\xE1, porque h\xE1 fila"
+    qualidade: 0
+    comentario: "A imagem era falsa e o produto j\xE1 saiu."
+  - texto: "Recusar todos os pagamentos por transfer\xEAncia"
+    qualidade: 1
+    comentario: Evita esta burla, mas afasta muitos clientes honestos.
+  aprender: "Um comprovativo \xE9 s\xF3 uma imagem. O que conta \xE9 o dinheiro na
+    conta."

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bcf20e3849debf4bb901b8ca4daa733, type: 3}
+  m_Name: Mercearia
+  m_EditorClassIdentifier: 
+  nome: Mercearia do Bairro
+  pessoa: Tia Joaquina
+  papel: Dona da mercearia
+  conversa:
+  - "Entra, entra! Eu sou a Joaquina. Computador n\xE3o tenho muito, \xE9 mais o
+    telem\xF3vel e o meu caderno."
+  - "Mas olha que o telem\xF3vel \xE9 a minha vida: \xE9 l\xE1 que recebo, que encomendo
+    e que falo com as clientes."
+  - "Essas coisas de seguran\xE7a s\xE3o s\xF3 para as grandes empresas, n\xE3o s\xE3o?
+    Mostra-me l\xE1."
+  depende: "O telem\xF3vel das vendas, o caderno das d\xEDvidas e os pagamentos por
+    transfer\xEAncia."
+  orcamento: 60000
+  pontos:
+  - objecto: 1
+    titulo: "Telem\xF3vel das vendas"
+    observacao: "N\xE3o tem bloqueio de ecr\xE3 e a conta do WhatsApp n\xE3o tem
+      PIN de confirma\xE7\xE3o."
+    risco: 1
+    explicacao: "O telem\xF3vel \xE9 o neg\xF3cio. Activar o segundo passo \xE9 quase
+      gratuito."
+    medida: {fileID: 11400000, guid: 3625f61dbd5574e4bb9f135c14e0c99c, type: 2}
+  - objecto: 2
+    titulo: "Caderno das d\xEDvidas"
+    observacao: "\xC9 o \xFAnico registo do que os clientes devem. Anda sempre em
+      cima do balc\xE3o."
+    risco: 1
+    explicacao: "Se o caderno se perder, perde-se o dinheiro. Um plano com uma c\xF3pia
+      semanal em papel resolve."
+    medida: {fileID: 11400000, guid: 32271b3496152af49808318eb79f136e, type: 2}
+  - objecto: 0
+    titulo: "Comprovativos no ecr\xE3"
+    observacao: A sobrinha aceita as fotografias de comprovativos que os clientes
+      mandam.
+    risco: 1
+    explicacao: "Uma imagem pode ser alterada. \xC9 preciso confirmar sempre na conta."
+    medida: {fileID: 11400000, guid: b4f9f693883c46849b2bb0961e2161ae, type: 2}
+  - objecto: 5
+    titulo: "Arca frigor\xEDfica e balan\xE7a"
+    observacao: Tudo depende da mesma tomada. Quando a luz falta, as vendas param.
+    risco: 1
+    explicacao: "Com impressos em papel e uma bateria de reserva, o neg\xF3cio continua."
+    medida: {fileID: 11400000, guid: 854c5e6e3464ea04783e6c5df8feff5d, type: 2}
+  - objecto: 7
+    titulo: Porta da loja
+    observacao: Tem boa fechadura e a vizinha fica com uma chave de reserva.
+    risco: 0
+    explicacao: "Est\xE1 bem. A vizinhan\xE7a de confian\xE7a tamb\xE9m \xE9 seguran\xE7a."
+    medida: {fileID: 0}
+  - objecto: 3
+    titulo: Facturas dos fornecedores
+    observacao: "Est\xE3o por ordem, numa gaveta fechada."
+    risco: 0
+    explicacao: "Muito bem. \xC9 f\xE1cil encontrar um papel quando \xE9 preciso."
+    medida: {fileID: 0}
+  dia:
+  - hora: 08:00
+    imprevisto: {fileID: 11400000, guid: 036b54101ac9bf5429a2e4189052fde6, type: 2}
+    contexto: "S\xE3o dois sacos de arroz e \xF3leo."
+  - hora: 10:20
+    imprevisto: {fileID: 11400000, guid: 7aec60ffd7e40df4e90d885130fd316e, type: 2}
+    contexto: A comadre ligou a perguntar se era verdade.
+  - hora: 13:00
+    imprevisto: {fileID: 11400000, guid: 1d9504afa29d12745867b1074aab541f, type: 2}
+    contexto: "A arca come\xE7a a aquecer."
+  - hora: 16:40
+    imprevisto: {fileID: 11400000, guid: 3ce16550216328b459b171a2647d8558, type: 2}
+    contexto: "A sobrinha \xE9 quem est\xE1 ao telem\xF3vel."

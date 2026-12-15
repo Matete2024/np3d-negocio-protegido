@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: avaria
+  m_EditorClassIdentifier: 
+  titulo: "O computador n\xE3o arranca"
+  descricao: "O ecr\xE3 ficou preto e ouve-se um estalido. O disco avariou."
+  danoDados: 55
+  danoActividade: 35
+  danoConfianca: 10
+  proteccoes:
+  - medida: {fileID: 11400000, guid: c974d63ba11a66d4386ee8cb2f5c41c2, type: 2}
+    reducao: 0.7
+    efeito: "A c\xF3pia da semana passada estava guardada noutro local."
+  - medida: {fileID: 11400000, guid: c45561011f20b5246ba25a3425540eb6, type: 2}
+    reducao: 0.5
+    efeito: "A c\xF3pia j\xE1 tinha sido testada e abriu \xE0 primeira."
+  - medida: {fileID: 11400000, guid: 32271b3496152af49808318eb79f136e, type: 2}
+    reducao: 0.3
+    efeito: A equipa passou logo ao registo em papel.
+  opcoes:
+  - texto: "Ligar e desligar v\xE1rias vezes at\xE9 arrancar"
+    qualidade: 0
+    comentario: Insistir num disco avariado pode estragar o que ainda se podia salvar.
+  - texto: "Registar as vendas em papel e chamar um t\xE9cnico"
+    qualidade: 2
+    comentario: "O neg\xF3cio continua aberto e o disco n\xE3o sofre mais."
+  - texto: "Fechar as portas at\xE9 o computador estar arranjado"
+    qualidade: 1
+    comentario: O disco fica protegido, mas perde-se um dia de trabalho.
+  aprender: "Todos os discos avariam um dia. O que decide o preju\xEDzo \xE9 haver
+    uma c\xF3pia recente noutro local."

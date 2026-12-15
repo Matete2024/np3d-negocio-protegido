@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: burla
+  m_EditorClassIdentifier: 
+  titulo: Mensagem urgente do "banco"
+  descricao: "Chega uma mensagem: a conta ser\xE1 bloqueada em 30 minutos se n\xE3o
+    for enviado o c\xF3digo que acabou de chegar."
+  danoDados: 20
+  danoActividade: 40
+  danoConfianca: 25
+  proteccoes:
+  - medida: {fileID: 11400000, guid: 4a80ad066de17b342a2ada3d30bd0238, type: 2}
+    reducao: 0.6
+    efeito: "A equipa reconheceu a pressa e o pedido de c\xF3digo como sinais de
+      burla."
+  - medida: {fileID: 11400000, guid: 3625f61dbd5574e4bb9f135c14e0c99c, type: 2}
+    reducao: 0.4
+    efeito: "Sem a segunda confirma\xE7\xE3o, n\xE3o conseguiram entrar na conta."
+  opcoes:
+  - texto: "Enviar o c\xF3digo para n\xE3o perder a conta"
+    qualidade: 0
+    comentario: "Um c\xF3digo de confirma\xE7\xE3o nunca se partilha. Nenhum banco
+      o pede por mensagem."
+  - texto: "Apagar a mensagem e n\xE3o dizer nada"
+    qualidade: 1
+    comentario: "N\xE3o caiu na burla, mas o resto da equipa pode cair amanh\xE3."
+  - texto: "Ligar para o n\xFAmero oficial do banco e avisar a equipa"
+    qualidade: 2
+    comentario: Confirmar por um canal conhecido desfaz a burla e protege os colegas.
+  aprender: "Pressa, medo e pedido de c\xF3digos s\xE3o os tr\xEAs sinais mais comuns
+    de burla."

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: conta
+  m_EditorClassIdentifier: 
+  titulo: "O WhatsApp do neg\xF3cio foi tomado"
+  descricao: "Os clientes est\xE3o a receber pedidos de dinheiro enviados do n\xFAmero
+    do neg\xF3cio."
+  danoDados: 15
+  danoActividade: 30
+  danoConfianca: 55
+  proteccoes:
+  - medida: {fileID: 11400000, guid: 3625f61dbd5574e4bb9f135c14e0c99c, type: 2}
+    reducao: 0.7
+    efeito: "O PIN de confirma\xE7\xE3o impediu que registassem a conta noutro telem\xF3vel."
+  - medida: {fileID: 11400000, guid: 4a80ad066de17b342a2ada3d30bd0238, type: 2}
+    reducao: 0.3
+    efeito: "A equipa n\xE3o partilhou o c\xF3digo que chegou por SMS."
+  - medida: {fileID: 11400000, guid: 32271b3496152af49808318eb79f136e, type: 2}
+    reducao: 0.2
+    efeito: A lista de contactos em papel permitiu avisar os clientes.
+  opcoes:
+  - texto: Esperar que passe
+    qualidade: 0
+    comentario: Enquanto se espera, mais clientes podem perder dinheiro.
+  - texto: "Avisar os clientes por outro meio e recuperar a conta na aplica\xE7\xE3o"
+    qualidade: 2
+    comentario: "O aviso r\xE1pido \xE9 o que mais protege os clientes."
+  - texto: "Arranjar um n\xFAmero novo sem avisar"
+    qualidade: 1
+    comentario: "O neg\xF3cio volta a comunicar, mas a burla continua no n\xFAmero
+      antigo."
+  aprender: "Para muitos neg\xF3cios, o telem\xF3vel \xE9 a loja. Merece o mesmo
+    cuidado que a porta da rua."

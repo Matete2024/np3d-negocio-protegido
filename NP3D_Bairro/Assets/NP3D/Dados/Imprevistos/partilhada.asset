@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: partilhada
+  m_EditorClassIdentifier: 
+  titulo: Quem apagou os registos?
+  descricao: "Faltam registos de ontem. Toda a gente entra com a mesma conta, por
+    isso ningu\xE9m sabe o que se passou."
+  danoDados: 30
+  danoActividade: 20
+  danoConfianca: 30
+  proteccoes:
+  - medida: {fileID: 11400000, guid: da99324fd65091c43b3827f34ad48715, type: 2}
+    reducao: 0.65
+    efeito: Com contas individuais, viu-se logo que foi um engano e quem podia ajudar
+      a corrigi-lo.
+  - medida: {fileID: 11400000, guid: df305a8aa77ad9343959241b4c862eab, type: 2}
+    reducao: 0.35
+    efeito: O registo de acessos mostrou a hora exacta.
+  - medida: {fileID: 11400000, guid: 4a0c2079b9d015746a9cfc9726c52a20, type: 2}
+    reducao: 0.15
+    efeito: Havia uma pessoa encarregue de tratar do assunto.
+  opcoes:
+  - texto: Acusar o colaborador mais novo
+    qualidade: 0
+    comentario: "Sem provas, perde-se a confian\xE7a da equipa e o erro repete-se."
+  - texto: Reunir a equipa, perceber o que aconteceu e separar os acessos
+    qualidade: 2
+    comentario: "Procura-se a causa e n\xE3o um culpado. Assim as pessoas falam dos
+      erros."
+  - texto: Escrever os registos de novo e seguir em frente
+    qualidade: 1
+    comentario: "O trabalho fica feito, mas a causa continua l\xE1."
+  aprender: "Quando a conta \xE9 de todos, a responsabilidade n\xE3o \xE9 de ningu\xE9m."

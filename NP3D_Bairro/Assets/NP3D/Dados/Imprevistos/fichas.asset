@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: fichas
+  m_EditorClassIdentifier: 
+  titulo: "Uma ficha \xE0 vista de todos"
+  descricao: "Um visitante fotografou uma ficha com dados pessoais que estava em
+    cima do balc\xE3o."
+  danoDados: 20
+  danoActividade: 5
+  danoConfianca: 60
+  proteccoes:
+  - medida: {fileID: 11400000, guid: 04b99caf90e073e46a88624ae96b8aea, type: 2}
+    reducao: 0.65
+    efeito: "As fichas estavam fechadas. \xC0 vista ficou s\xF3 um papel sem dados
+      importantes."
+  - medida: {fileID: 11400000, guid: 4a0c2079b9d015746a9cfc9726c52a20, type: 2}
+    reducao: 0.3
+    efeito: As regras da casa diziam como agir nestes casos.
+  opcoes:
+  - texto: Falar com a pessoa da ficha, explicar e guardar as restantes
+    qualidade: 2
+    comentario: "Dizer a verdade cedo protege a pessoa e a reputa\xE7\xE3o do neg\xF3cio."
+  - texto: "Fingir que n\xE3o aconteceu"
+    qualidade: 0
+    comentario: "Quando a pessoa souber por outros, a confian\xE7a perde-se de vez."
+  - texto: Pedir ao visitante para apagar a fotografia
+    qualidade: 1
+    comentario: "\xC9 um bom come\xE7o, mas a pessoa da ficha tem o direito de saber."
+  aprender: "Os dados pessoais pertencem \xE0s pessoas. Em Angola, a Lei n.\xBA 22/11
+    protege-os."

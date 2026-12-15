@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bcf20e3849debf4bb901b8ca4daa733, type: 3}
+  m_Name: CyberCafe
+  m_EditorClassIdentifier: 
+  nome: Cyber Ponto Net
+  pessoa: Senhor Paulino
+  papel: "Dono do cyber caf\xE9"
+  conversa:
+  - "Boa tarde! Paulino, \xE0s ordens. Tenho aqui computadores para os clientes e
+    Wi-Fi para quem traz telem\xF3vel."
+  - "\xC9 tudo a mesma rede, assim d\xE1 menos trabalho. Mas ultimamente a internet
+    anda estranha."
+  - Quero que os clientes se sintam seguros aqui. O que tenho de mudar?
+  depende: "A liga\xE7\xE3o \xE0 internet, os computadores dos clientes e o programa
+    que conta o tempo."
+  orcamento: 95000
+  pontos:
+  - objecto: 4
+    titulo: Router e Wi-Fi
+    observacao: Os clientes e o computador da caixa usam a mesma rede, com a mesma
+      chave.
+    risco: 1
+    explicacao: "Quem est\xE1 no Wi-Fi consegue ver o computador da caixa. As redes
+      devem estar separadas."
+    medida: {fileID: 11400000, guid: 1ab4b18ca3ab82248991b943b5bb5fb8, type: 2}
+  - objecto: 0
+    titulo: Computador da caixa
+    observacao: "Aparece um aviso: \"Actualiza\xE7\xF5es em atraso h\xE1 14 meses\"."
+    risco: 1
+    explicacao: "Os programas antigos t\xEAm falhas conhecidas. Actualizar \xE9 barato
+      e evita muita coisa."
+    medida: {fileID: 11400000, guid: 852a4666064c80c4b9159454399fc223, type: 2}
+  - objecto: 2
+    titulo: Folha colada no monitor
+    observacao: "A folha tem a conta de administrador, igual para todos os funcion\xE1rios."
+    risco: 1
+    explicacao: Qualquer cliente pode ler a folha. Cada pessoa deve ter a sua conta.
+    medida: {fileID: 11400000, guid: da99324fd65091c43b3827f34ad48715, type: 2}
+  - objecto: 5
+    titulo: "Quadro el\xE9ctrico"
+    observacao: Quando a energia falta, os computadores desligam-se todos de repente.
+    risco: 1
+    explicacao: "O corte s\xFAbito estraga ficheiros e deixa os clientes sem o que
+      pagaram."
+    medida: {fileID: 11400000, guid: 854c5e6e3464ea04783e6c5df8feff5d, type: 2}
+  - objecto: 7
+    titulo: Entrada
+    observacao: "A porta v\xEA-se bem do balc\xE3o e os computadores est\xE3o virados
+      para a sala."
+    risco: 0
+    explicacao: "Est\xE1 bem. \xC9 f\xE1cil ajudar os clientes e notar algo estranho."
+    medida: {fileID: 0}
+  - objecto: 3
+    titulo: Registo de clientes
+    observacao: "S\xF3 \xE9 pedido o primeiro nome. A folha \xE9 destru\xEDda no
+      fim do dia."
+    risco: 0
+    explicacao: "Muito bem. Guardar s\xF3 os dados necess\xE1rios reduz o risco."
+    medida: {fileID: 0}
+  dia:
+  - hora: 09:15
+    imprevisto: {fileID: 11400000, guid: afdaf481e92c5ec44ba484c65c5e4e58, type: 2}
+    contexto: Era um estudante no Wi-Fi.
+  - hora: 12:00
+    imprevisto: {fileID: 11400000, guid: 96447c690ba01fb4aab5f36aa0f75668, type: 2}
+    contexto: "Aconteceu no computador n\xFAmero 2."
+  - hora: 15:10
+    imprevisto: {fileID: 11400000, guid: 238e16f48f493dc41a9635d2618ef140, type: 2}
+    contexto: Faltam duas horas de registo da caixa.
+  - hora: 18:00
+    imprevisto: {fileID: 11400000, guid: 1d9504afa29d12745867b1074aab541f, type: 2}
+    contexto: "A sala est\xE1 cheia."

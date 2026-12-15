@@ -11,14 +11,14 @@ namespace NP3D.EditorTools
     /// Menu NP3D > Construir bairro.
     /// Cria os modelos (prefabs) e monta a cena do bairro à volta da Rua do Comércio.
     /// Todos os negócios e nomes são fictícios.
-    public static class ConstruirBairro
+    public static partial class ConstruirBairro
     {
         const string Raiz = "Assets/NP3D";
         public const string CaminhoCena = Raiz + "/Cenas/Bairro.unity";
         const float MeioX = 54f, MeioZ = 48f, AltPasseio = 0.16f, AltRelva = 0.2f;
 
         static readonly Color Fundo = M.Hex("5A607A");
-        static Material matLowPoly, matTexto;
+        static Material matLowPoly, matEsbatido, matTexto;
         static Font fonte;
         static Transform raiz;
         static ConstrutorMalha terreno;
@@ -35,9 +35,14 @@ namespace NP3D.EditorTools
             ocupado.Clear();
             fonte = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             matLowPoly = ObterMaterial("LowPoly", "NP3D/LowPoly");
+            matEsbatido = ObterMaterial("LowPolyEsbatido", "NP3D/LowPoly");
+            matEsbatido.EnableKeyword("_ESBATIDO");
+            matEsbatido.SetFloat("_Esbatido", 1f);
+            EditorUtility.SetDirty(matEsbatido);
             matTexto = ObterMaterial("Texto3D", "NP3D/Texto3D");
 
             CriarPrefabs();
+            PrefabsJogo();
 
             var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Iluminacao();
@@ -49,7 +54,8 @@ namespace NP3D.EditorTools
             Mobiliario();
             Vegetacao();
             Transito();
-            Camara();
+            Peoes();
+            LigarJogo(Camara());
 
             EditorSceneManager.SaveScene(cena, CaminhoCena);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(CaminhoCena, true) };
@@ -60,8 +66,11 @@ namespace NP3D.EditorTools
         static void ConfigurarProjecto()
         {
             PlayerSettings.companyName = "Grupo G8";
-            PlayerSettings.productName = "NP3D Bairro";
+            PlayerSettings.productName = "NP3D Negócio Protegido";
             PlayerSettings.colorSpace = ColorSpace.Linear;
+            PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
+            PlayerSettings.resizableWindow = true;
+            PlayerSettings.runInBackground = true;
             QualitySettings.shadows = ShadowQuality.All;
             QualitySettings.shadowResolution = ShadowResolution.VeryHigh;
             QualitySettings.shadowProjection = ShadowProjection.CloseFit;
@@ -80,10 +89,17 @@ namespace NP3D.EditorTools
             foreach (var f in Lojas())
             {
                 var loja = Modelo("Loja_" + f.ficheiro, M.Loja(f, r), true);
+                // O colisor segue as paredes: pode-se andar por baixo do toldo
+                var cx = loja.GetComponent<BoxCollider>();
+                float alto = cx.center.y + cx.size.y / 2f;
+                cx.size = new Vector3(f.largura, alto, f.fundo);
+                cx.center = new Vector3(0, alto / 2f, 0);
+                loja.AddComponent<EsbaterEdificio>().materialEsbatido = matEsbatido;
                 Texto(loja.transform, f.letreiro, new Vector3(0, 3.58f, -f.fundo / 2 - 0.29f), 0.66f);
                 Guardar(loja);
             }
             var q = Modelo("Quiosque_Consultor", M.Quiosque(), true);
+            q.AddComponent<EsbaterEdificio>().materialEsbatido = matEsbatido;
             Texto(q.transform, "Consultor", new Vector3(0, 2.7f, -2.11f), 0.66f);
             Guardar(q);
 
@@ -115,7 +131,6 @@ namespace NP3D.EditorTools
             var placa = Modelo("PlacaRua", M.PlacaRua(), false);
             Texto(placa.transform, "Rua do Comércio", new Vector3(0, 2.4f, -0.16f), 0.62f);
             Guardar(placa);
-            Guardar(Modelo("Consultor", M.Pessoa(M.Hex("2F4E7E"), M.Hex("3A3C4E"), M.Hex("7A4E38"), true), false));
             Guardar(Modelo("Pessoa_1", M.Pessoa(M.Hex("E2A83B"), M.Hex("4F6A8F"), M.Hex("6A4230"), false), false));
             Guardar(Modelo("Pessoa_2", M.Pessoa(M.Hex("C8574A"), M.Hex("3A3C4E"), M.Hex("8A5A40"), false), false));
             Guardar(Modelo("Pessoa_3", M.Pessoa(M.Hex("F0EBDF"), M.Hex("6E8C6A"), M.Hex("5A3828"), false), false));
@@ -321,16 +336,9 @@ namespace NP3D.EditorTools
             PorLoja("Mercearia", 10f, -1, 10f);
             PorLoja("Contabilidade", 20.5f, -1, 7.5f);
 
-            // Marcadores de diagnóstico: onde o jogador vai procurar riscos de cibersegurança
-            PorMarcador("Farmacia", -15.6f, 8f, 6.6f);
-            PorMarcador("CyberCafe", 6.6f, 8.4f, 16.2f);
-            PorMarcador("Colegio", -10.5f, -8.4f, 9.6f);
-            PorMarcador("Mercearia", 10f, -8f, 10.2f);
-
             // Praça do consultor
-            Por("Quiosque_Consultor", -0.5f, -10.5f, 180f);
+            Por("Quiosque_Consultor", -0.5f, -10.5f, 180f, AltPasseio, 1f, false);
             Ocupar(-0.5f, -10f, 10f, 11f);
-            Por("Consultor", -2.4f, -6.6f, 165f);
             Por("Banco", -4.8f, -9.8f, -90f);
             Por("Banco", 3.6f, -9.8f, 90f);
             Por("Floreira", -4.6f, -6.9f);
@@ -347,13 +355,8 @@ namespace NP3D.EditorTools
         static void PorLoja(string nome, float x, int lado, float largura)
         {
             float z = lado * 10.7f;
-            Por("Loja_" + nome, x, z, lado > 0 ? 0f : 180f);
+            Por("Loja_" + nome, x, z, lado > 0 ? 0f : 180f, AltPasseio, 1f, false);
             Ocupar(x, z, largura + 1.5f, 11f);
-        }
-
-        static void PorMarcador(string nome, float x, float z, float y)
-        {
-            Por("Marcador_Risco", x, z, 0f, y, 1.1f, false).name = "Marcador_" + nome;
         }
 
         static void Casas()
@@ -511,12 +514,13 @@ namespace NP3D.EditorTools
         static void PorCarro(string prefab, Vector3[] percurso, float inicio)
         {
             var c = Por(prefab, 0, 0, 0, 0, 1f, false).AddComponent<CarroAutomatico>();
+            c.GetComponent<BoxCollider>().enabled = false;   // param antes de chegar ao jogador
             c.percurso = percurso;
             c.distanciaInicial = inicio;
             c.Colocar(inicio);
         }
 
-        static void Camara()
+        static CamaraJogo Camara()
         {
             var go = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = go.AddComponent<Camera>();
@@ -529,7 +533,9 @@ namespace NP3D.EditorTools
             cam.backgroundColor = new Color(Fundo.r, Fundo.g, Fundo.b, 1f);
             go.AddComponent<AudioListener>();
             go.AddComponent<AcabamentoImagem>().sombreador = Shader.Find("Hidden/NP3D/Acabamento");
-            go.AddComponent<CamaraOrbital>().Posicionar();
+            var camara = go.AddComponent<CamaraJogo>();
+            camara.Saltar();
+            return camara;
         }
     }
 }

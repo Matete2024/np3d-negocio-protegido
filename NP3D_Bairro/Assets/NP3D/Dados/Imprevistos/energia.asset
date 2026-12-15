@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: energia
+  m_EditorClassIdentifier: 
+  titulo: Faltou a energia
+  descricao: "A luz foi-se a meio do trabalho e n\xE3o se sabe quando volta."
+  danoDados: 20
+  danoActividade: 50
+  danoConfianca: 10
+  proteccoes:
+  - medida: {fileID: 11400000, guid: 854c5e6e3464ea04783e6c5df8feff5d, type: 2}
+    reducao: 0.65
+    efeito: A bateria deu tempo para guardar tudo e atender quem estava na fila.
+  - medida: {fileID: 11400000, guid: 32271b3496152af49808318eb79f136e, type: 2}
+    reducao: 0.35
+    efeito: Os impressos em papel estavam prontos a usar.
+  - medida: {fileID: 11400000, guid: c974d63ba11a66d4386ee8cb2f5c41c2, type: 2}
+    reducao: 0.15
+    efeito: "O que se perdeu hoje estava quase todo na c\xF3pia."
+  opcoes:
+  - texto: Mandar os clientes embora e esperar
+    qualidade: 1
+    comentario: "Ningu\xE9m se engana nas contas, mas o dia p\xE1ra."
+  - texto: Guardar o trabalho, desligar os aparelhos e atender em papel
+    qualidade: 2
+    comentario: "Protege os aparelhos quando a energia voltar e mant\xE9m o servi\xE7o."
+  - texto: Deixar tudo ligado para continuar quando voltar
+    qualidade: 0
+    comentario: O pico do regresso da energia pode queimar os aparelhos.
+  aprender: "A falta de energia n\xE3o \xE9 azar, \xE9 um risco conhecido. Pode ser
+    preparada."

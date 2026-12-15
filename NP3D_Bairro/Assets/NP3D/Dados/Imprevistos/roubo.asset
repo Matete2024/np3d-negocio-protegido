@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fe4b843dbba84098c7fef4abe570c, type: 3}
+  m_Name: roubo
+  m_EditorClassIdentifier: 
+  titulo: "Levaram o port\xE1til"
+  descricao: "Num momento de confus\xE3o, algu\xE9m saiu com o port\xE1til do balc\xE3o."
+  danoDados: 45
+  danoActividade: 25
+  danoConfianca: 30
+  proteccoes:
+  - medida: {fileID: 11400000, guid: 7ee57d45728daea43b0b10e537b58fd1, type: 2}
+    reducao: 0.6
+    efeito: "O port\xE1til est\xE1 cifrado: quem o levou n\xE3o consegue ler nada."
+  - medida: {fileID: 11400000, guid: c974d63ba11a66d4386ee8cb2f5c41c2, type: 2}
+    reducao: 0.35
+    efeito: "A informa\xE7\xE3o continua na c\xF3pia de seguran\xE7a."
+  - medida: {fileID: 11400000, guid: 32271b3496152af49808318eb79f136e, type: 2}
+    reducao: 0.2
+    efeito: A folha de contactos dizia quem avisar primeiro.
+  - medida: {fileID: 11400000, guid: 86d7ee92c4ada5a4880302a07afca008, type: 2}
+    reducao: 0.15
+    efeito: "A grava\xE7\xE3o ajudou a pol\xEDcia a perceber a hora e o modo."
+  opcoes:
+  - texto: "Participar \xE0 pol\xEDcia, mudar os acessos e avisar quem foi afectado"
+    qualidade: 2
+    comentario: "Agir depressa corta o acesso \xE0s contas e mostra respeito pelos
+      clientes."
+  - texto: "Comprar outro port\xE1til e continuar a trabalhar"
+    qualidade: 1
+    comentario: "O trabalho recome\xE7a, mas as contas continuam abertas no port\xE1til
+      roubado."
+  - texto: "P\xF4r nas redes sociais o nome de um suspeito"
+    qualidade: 0
+    comentario: "Acusar sem provas pode prejudicar um inocente e n\xE3o recupera
+      nada."
+  aprender: "O equipamento substitui-se. A informa\xE7\xE3o que l\xE1 estava \xE9
+    que precisa de estar cifrada e copiada."

@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 3938089012020903346}
   - component: {fileID: 2975179306299185836}
   - component: {fileID: 6778339676591969304}
+  - component: {fileID: 1066866637614279071}
   m_Layer: 0
   m_Name: Loja_Farmacia
   m_TagString: Untagged
@@ -220,5 +221,18 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.5, y: 6.2000003, z: 9.75}
-  m_Center: {x: 0, y: 3.1000001, z: -0.62499976}
+  m_Size: {x: 10, y: 6.2000003, z: 8}
+  m_Center: {x: 0, y: 3.1000001, z: 0}
+--- !u!114 &1066866637614279071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7947365822513726557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb4bbfcf7779084bb36f1489620ee5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialEsbatido: {fileID: 2100000, guid: e50cafe747f397d4b92392191753ea48, type: 2}

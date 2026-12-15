@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bcf20e3849debf4bb901b8ca4daa733, type: 3}
+  m_Name: Reprografia
+  m_EditorClassIdentifier: 
+  nome: "Reprografia Copia J\xE1"
+  pessoa: Edson
+  papel: Colaborador da reprografia
+  conversa:
+  - "Ol\xE1! Eu sou o Edson. Aqui passam estudantes o dia inteiro, cada um com a
+    sua pen."
+  - "Somos tr\xEAs a usar o mesmo computador. Na confus\xE3o, \xE0s vezes desaparece
+    um trabalho e ningu\xE9m sabe como."
+  - "O patr\xE3o deu um or\xE7amento pequeno. Ajude-me a mostrar-lhe por onde come\xE7ar."
+  depende: Os ficheiros dos clientes, a impressora e o registo dos trabalhos a entregar.
+  orcamento: 85000
+  pontos:
+  - objecto: 6
+    titulo: Pens dos clientes
+    observacao: "As pens s\xE3o abertas directamente no computador principal. N\xE3o
+      h\xE1 antiv\xEDrus activo."
+    risco: 1
+    explicacao: "Uma pen pode trazer um programa malicioso. \xC9 preciso verificar
+      antes de abrir."
+    medida: {fileID: 11400000, guid: 852a4666064c80c4b9159454399fc223, type: 2}
+  - objecto: 0
+    titulo: Computador da loja
+    observacao: "A conta chama-se \"loja\" e \xE9 usada por todos, com a sess\xE3o
+      sempre aberta."
+    risco: 1
+    explicacao: "Com uma conta \xFAnica n\xE3o se sabe quem fez o qu\xEA, e todos
+      podem apagar tudo."
+    medida: {fileID: 11400000, guid: da99324fd65091c43b3827f34ad48715, type: 2}
+  - objecto: 1
+    titulo: "Pagamentos por transfer\xEAncia"
+    observacao: "Os clientes mostram o comprovativo no telem\xF3vel e levam logo
+      o trabalho."
+    risco: 1
+    explicacao: "Um comprovativo pode ser falso. O que conta \xE9 o dinheiro entrar
+      na conta."
+    medida: {fileID: 11400000, guid: b4f9f693883c46849b2bb0961e2161ae, type: 2}
+  - objecto: 2
+    titulo: "Tabela de pre\xE7os"
+    observacao: "Na parede est\xE1 s\xF3 a tabela de pre\xE7os e o hor\xE1rio."
+    risco: 0
+    explicacao: "Est\xE1 bem. N\xE3o h\xE1 informa\xE7\xE3o sens\xEDvel \xE0 vista."
+    medida: {fileID: 0}
+  - objecto: 7
+    titulo: Porta das traseiras
+    observacao: Tem fechadura nova e fica sempre trancada durante o dia.
+    risco: 0
+    explicacao: "Muito bem. A seguran\xE7a tamb\xE9m passa pelas portas."
+    medida: {fileID: 0}
+  - objecto: 3
+    titulo: Trabalhos guardados
+    observacao: "As teses e os trabalhos dos clientes est\xE3o s\xF3 no disco do
+      computador."
+    risco: 1
+    explicacao: Se o disco avariar, perdem-se os trabalhos de muita gente.
+    medida: {fileID: 11400000, guid: c974d63ba11a66d4386ee8cb2f5c41c2, type: 2}
+  dia:
+  - hora: 09:00
+    imprevisto: {fileID: 11400000, guid: 238e16f48f493dc41a9635d2618ef140, type: 2}
+    contexto: "Um estudante vem buscar um trabalho que j\xE1 n\xE3o aparece."
+  - hora: 10:45
+    imprevisto: {fileID: 11400000, guid: 036b54101ac9bf5429a2e4189052fde6, type: 2}
+    contexto: "S\xE3o 200 c\xF3pias encadernadas."
+  - hora: 13:30
+    imprevisto: {fileID: 11400000, guid: 96447c690ba01fb4aab5f36aa0f75668, type: 2}
+    contexto: Era a pen de um cliente com pressa.
+  - hora: 16:00
+    imprevisto: {fileID: 11400000, guid: cfcd821121f2cf546bd5c0988ee10818, type: 2}
+    contexto: "\xC9 v\xE9spera de entrega de trabalhos."

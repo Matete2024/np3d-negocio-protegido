@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 8399294032493915285}
   - component: {fileID: 2200616804451454831}
   - component: {fileID: 8266433632978661457}
+  - component: {fileID: 7416865109084892476}
   m_Layer: 0
   m_Name: Loja_Reprografia
   m_TagString: Untagged
@@ -220,5 +221,18 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.6, y: 9.34, z: 10.3}
-  m_Center: {x: 0, y: 4.67, z: -0.3499999}
+  m_Size: {x: 9, y: 9.34, z: 8}
+  m_Center: {x: 0, y: 4.67, z: 0}
+--- !u!114 &7416865109084892476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5058182473202681594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb4bbfcf7779084bb36f1489620ee5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialEsbatido: {fileID: 2100000, guid: e50cafe747f397d4b92392191753ea48, type: 2}

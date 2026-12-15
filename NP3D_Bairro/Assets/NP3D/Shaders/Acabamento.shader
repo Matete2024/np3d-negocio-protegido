@@ -36,7 +36,7 @@ Shader "Hidden/NP3D/Acabamento"
         p += n * (0.02 + d * 0.0006);
         float ruido = frac(52.9829189 * frac(dot(floor(i.pos.xy), float2(0.06711056, 0.00583715))));
         float soma = 0;
-        const int N = 14;
+        const int N = 10;
         [unroll] for (int k = 0; k < N; k++)
         {
             float u = (k + 0.5) / N;
