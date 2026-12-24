@@ -17,6 +17,7 @@ namespace NP3D
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Iniciar()
         {
+            if (Progresso.Web) return;
             var a = System.Environment.GetCommandLineArgs();
             int i = System.Array.IndexOf(a, "-autoteste");
             if (i < 0 || i + 1 >= a.Length) return;

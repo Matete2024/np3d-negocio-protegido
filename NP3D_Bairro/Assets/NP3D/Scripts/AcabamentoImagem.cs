@@ -43,8 +43,9 @@ namespace NP3D
 
             // A oclusão é calculada a metade do tamanho para ser leve em placas gráficas integradas
             int l = origem.width / 2, a = origem.height / 2;
-            var ao = RenderTexture.GetTemporary(l, a, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
-            var suave = RenderTexture.GetTemporary(l, a, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear);
+            var f = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8) ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
+            var ao = RenderTexture.GetTemporary(l, a, 0, f, RenderTextureReadWrite.Linear);
+            var suave = RenderTexture.GetTemporary(l, a, 0, f, RenderTextureReadWrite.Linear);
             Graphics.Blit(origem, ao, mat, 0);
             Graphics.Blit(ao, suave, mat, 1);
             mat.SetTexture("_OclusaoTex", suave);

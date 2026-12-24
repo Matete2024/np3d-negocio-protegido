@@ -44,6 +44,27 @@ namespace NP3D.EditorTools
             tipo.GetProperty("ndkRootPath").SetValue(null, Path.Combine(raiz, "NDK"));
         }
 
+        /// Menu NP3D > Gerar versão Web: cria em Builds/Web a pasta que se publica num site (ex.: GitHub Pages).
+        [MenuItem("NP3D/Gerar versão Web")]
+        public static void GerarWeb()
+        {
+            // Gzip com descompressão no próprio jogo: funciona em qualquer servidor, incluindo o GitHub Pages
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+            PlayerSettings.WebGL.dataCaching = true;
+            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.None;
+            PlayerSettings.WebGL.template = "PROJECT:NP3D";   // Assets/WebGLTemplates/NP3D: página em ecrã inteiro, em português
+            PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.WebGL, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSize);
+            // Sem isto o Unity tira da versão Web o módulo da interface (UI Toolkit) e o menu não aparece
+            PlayerSettings.stripEngineCode = false;
+            PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, ManagedStrippingLevel.Minimal);
+            string pasta = Path.Combine(Directory.GetCurrentDirectory(), "Builds", "Web");
+            if (Directory.Exists(pasta)) Directory.Delete(pasta, true);
+            var r = BuildPipeline.BuildPlayer(new[] { ConstruirBairro.CaminhoCena }, pasta, BuildTarget.WebGL, BuildOptions.None);
+            Debug.Log("NP3D: versão Web " + r.summary.result + ", " + r.summary.totalErrors + " erros");
+            if (r.summary.result != BuildResult.Succeeded && Application.isBatchMode) EditorApplication.Exit(1);
+        }
+
         [MenuItem("NP3D/Gerar versão Windows")]
         public static void Gerar()
         {

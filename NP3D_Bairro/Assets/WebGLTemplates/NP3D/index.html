@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <title>NP3D · Negócio Protegido</title>
+  <meta name="description" content="Jogo educativo de cibersegurança para pequenos negócios. Grupo G8, Software Educativo, ISCED-Huíla.">
+  <link rel="icon" type="image/png" href="icone.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #5d6178; overflow: hidden; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+    #jogo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+    #carregar { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #fff8ee; background: radial-gradient(circle at 50% 40%, #767a94, #4d5066); }
+    #carregar img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #carregar .marca { font-size: 13px; letter-spacing: .25em; color: #f2a65a; font-weight: 700; }
+    #carregar h1 { margin: 0; font-size: 34px; font-weight: 800; }
+    #barra { width: min(320px, 70vw); height: 12px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; }
+    #barra div { width: 0; height: 100%; border-radius: 6px; background: #ec7a3c; transition: width .2s; }
+    #carregar p { margin: 0; font-size: 14px; opacity: .8; text-align: center; padding: 0 20px; }
+    #aviso { display: none; position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: #fff8ee; color: #3a3550; padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 90vw; }
+  </style>
+</head>
+<body>
+  <canvas id="jogo" tabindex="-1"></canvas>
+  <div id="carregar">
+    <img src="icone.png" alt="">
+    <div class="marca">NP3D</div>
+    <h1>Negócio Protegido</h1>
+    <div id="barra"><div></div></div>
+    <p id="estado">A carregar o bairro… (cerca de 10 MB)</p>
+  </div>
+  <div id="aviso"></div>
+  <script>
+    var canvas = document.querySelector("#jogo");
+    var movel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    function aviso(msg, tipo) {
+      var a = document.querySelector("#aviso");
+      a.textContent = msg; a.style.display = "block";
+      if (tipo != "error") setTimeout(function () { a.style.display = "none"; }, 6000);
+    }
+    var config = {
+      arguments: [],
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner: aviso,
+      // limita a resolução para o jogo correr bem em computadores e telefones modestos
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, movel ? 1 : 1.5)
+    };
+    var script = document.createElement("script");
+    script.src = "Build/{{{ LOADER_FILENAME }}}";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (p) {
+        document.querySelector("#barra div").style.width = (100 * p) + "%";
+      }).then(function () {
+        document.querySelector("#carregar").style.display = "none";
+        canvas.focus();
+      }).catch(function (m) {
+        document.querySelector("#estado").textContent = "Este navegador não conseguiu abrir o jogo. Experimente o Chrome, o Edge ou o Firefox actualizados. (" + m + ")";
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

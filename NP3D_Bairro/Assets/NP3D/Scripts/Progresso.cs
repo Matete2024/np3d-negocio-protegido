@@ -13,10 +13,26 @@ namespace NP3D
         static string sessao;
 
         /// Verdadeiro num telefone, ou no Windows com a opção -movel (para testar sem telefone).
-        public static readonly bool Movel = Application.isMobilePlatform || Array.IndexOf(Environment.GetCommandLineArgs(), "-movel") >= 0;
+        public static readonly bool Movel = Application.isMobilePlatform || Opcao("-movel");
+
+        /// Verdadeiro na versão para o navegador.
+        public static readonly bool Web =
+#if UNITY_WEBGL
+            true;
+#else
+            false;
+#endif
+
+        /// Diz se o programa foi aberto com uma opção da linha de comandos. No navegador não há opções.
+        public static bool Opcao(string nome)
+        {
+            if (Web) return false;
+            try { return Array.IndexOf(Environment.GetCommandLineArgs(), nome) >= 0; }
+            catch (Exception) { return false; }
+        }
 
         public static bool Som { get { return PlayerPrefs.GetInt("np3d.som", 1) == 1; } set { PlayerPrefs.SetInt("np3d.som", value ? 1 : 0); } }
-        public static bool ImagemRapida { get { return PlayerPrefs.GetInt("np3d.rapida", Movel ? 1 : 0) == 1; } set { PlayerPrefs.SetInt("np3d.rapida", value ? 1 : 0); } }
+        public static bool ImagemRapida { get { return PlayerPrefs.GetInt("np3d.rapida", Movel || Web ? 1 : 0) == 1; } set { PlayerPrefs.SetInt("np3d.rapida", value ? 1 : 0); } }
         public static int Antes { get { return Ler("antes", -1); } set { Escrever("antes", value); } }
         public static int Depois { get { return Ler("depois", -1); } set { Escrever("depois", value); } }
         public static bool ViuConvite { get { return Ler("convite", 0) == 1; } set { Escrever("convite", value ? 1 : 0); } }
@@ -41,7 +57,7 @@ namespace NP3D
         /// Acrescenta uma linha ao registo: data, código aleatório da sessão, o que aconteceu e valores.
         public static void Registar(string acontecimento, string negocio = "", int diagnostico = -1, int plano = -1, int decisoes = -1, int final = -1)
         {
-            if (perfil != "np3d.") return;
+            if (perfil != "np3d." || Web) return;      // no navegador não se guarda o registo
             if (sessao == null) sessao = Guid.NewGuid().ToString("N").Substring(0, 6);
             try
             {
@@ -49,7 +65,7 @@ namespace NP3D
                 Func<int, string> v = x => x < 0 ? "" : x.ToString();
                 File.AppendAllText(FicheiroRegisto, string.Join(";", DateTime.Now.ToString("yyyy-MM-dd HH:mm"), sessao, acontecimento, negocio, v(diagnostico), v(plano), v(decisoes), v(final)) + "\n");
             }
-            catch (IOException e) { Debug.LogWarning("NP3D: não foi possível escrever o registo. " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("NP3D: não foi possível escrever o registo. " + e.Message); }
         }
     }
 }

@@ -42,7 +42,7 @@ namespace NP3D
         void Start()
         {
             QualitySettings.vSyncCount = 0;          // em placas integradas, o vSync baixa para 30 imagens por segundo
-            Application.targetFrameRate = 60;
+            Application.targetFrameRate = Progresso.Web ? -1 : 60;   // o navegador decide o ritmo
             ecraNativo = new Vector2Int(Screen.width, Screen.height);
             if (Progresso.Movel) Screen.sleepTimeout = SleepTimeout.NeverSleep;
             AplicarImagem();
@@ -57,7 +57,7 @@ namespace NP3D
 
         void AplicarImagem()
         {
-            if (Application.isMobilePlatform)
+            if (Application.isMobilePlatform && !Progresso.Web)
             {
                 // Os telefones têm ecrãs com muitos pontos: desenhar menos poupa bateria e dá fluidez
                 int lado = Mathf.Min(ecraNativo.x, ecraNativo.y), altura = Mathf.Min(lado, Progresso.ImagemRapida ? 720 : 1080);
@@ -102,7 +102,7 @@ namespace NP3D
             bool tem = Feitos > 0;
             ui.Menu(tem, Feitos, negocios.Length, TotalEstrelas, Jogar, ComoJogar, Sobre,
                 () => ui.Confirmar("Recomeçar do zero?", "As estrelas e as respostas guardadas neste computador serão apagadas.", "Apagar", () => { Progresso.Apagar(negocios); MostrarMenu(); }, MostrarMenu),
-                Sair);
+                Progresso.Web ? (Action)null : Sair);      // no navegador fecha-se o separador
         }
 
         static void Sair()
@@ -142,10 +142,11 @@ namespace NP3D
             ui.Informacao("Sobre o projecto", new[]
             {
                 "NP3D: Negócio Protegido é um protótipo de software educativo do Grupo G8, da disciplina de Software Educativo III do ISCED-Huíla, ano lectivo 2026/2027.",
-                "Grupo: Chaquira Caunda, Bruno Kaluwawala, Domingos Luemba e Nelson Matete. Docente: Tomás Lucas Selombo.",
+                Progresso.Web ? "Versão para o navegador, publicada pelo grupo." : "Grupo: Chaquira Caunda, Bruno Kaluwawala, Domingos Luemba e Nelson Matete. Docente: Tomás Lucas Selombo.",
                 "Os conteúdos seguem as seis funções do NIST Cybersecurity Framework 2.0 (Small Business Quick-Start Guide, NIST SP 1300): Governar, Identificar, Proteger, Detectar, Responder e Recuperar. A protecção de dados pessoais em Angola é regulada pela Lei n.º 22/11, de 17 de Junho.",
                 "Todas as pessoas, negócios, mensagens, preços e acontecimentos são fictícios. Os ataques são apenas representados: o jogo não contém código malicioso nem usa redes reais.",
-                "O jogo funciona sem internet. O progresso e um registo anónimo de pontos ficam só neste computador, em: " + Progresso.FicheiroRegisto.Replace('/', '\\')
+                Progresso.Web ? "O progresso fica guardado só neste navegador. Não pedimos nomes, contas nem palavras-passe."
+                              : "O jogo funciona sem internet. O progresso e um registo anónimo de pontos ficam só neste computador, em: " + Progresso.FicheiroRegisto.Replace('/', '\\')
             }, "Fechar", MostrarMenu);
         }
 

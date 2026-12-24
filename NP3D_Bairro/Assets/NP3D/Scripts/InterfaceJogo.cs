@@ -203,7 +203,7 @@ namespace NP3D
             Botao(p, "como", "Como jogar", "", comoJogar);
             Botao(p, "sobre", "Sobre o projecto", "", sobre);
             if (temProgresso) Botao(p, "apagar", "Recomeçar do zero", "", apagar);
-            Botao(p, "sair", "Sair", "discreto", sair);
+            if (sair != null) Botao(p, "sair", "Sair", "discreto", sair);
             Texto(camada, "Todas as pessoas, negócios, mensagens e valores são fictícios.", "rodape");
         }
 

@@ -1,0 +1,5 @@
+<linker>
+  <!-- A interface do jogo é feita com UI Toolkit: não deixar a versão Web retirá-lo -->
+  <assembly fullname="UnityEngine.UIElementsModule" preserve="all"/>
+  <assembly fullname="UnityEngine.TextCoreTextEngineModule" preserve="all"/>
+</linker>
